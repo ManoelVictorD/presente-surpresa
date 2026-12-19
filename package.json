@@ -1,0 +1,62 @@
+{
+  "name": "presente-surpresa",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Presente Surpresa: jogo em pt-BR de caixa de mensagens que treina reconhecer o golpe do presente surpresa que pede o código de 6 dígitos e rouba a conta (alertas de dezembro de 2026). Conversas simuladas em linguagem simples, ação segura ou arriscada, explicação do sinal, placar, níveis, revisão final e treino para a família. Simulação declarada, sem campo para código real, 100% local, sem conta.",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "console-check": "node scripts/console-check.mjs",
+    "test:coverage": "vitest run --coverage",
+    "mutation": "node scripts/mutation-check.mjs",
+    "perf-budget": "node scripts/perf-budget.mjs",
+    "check:frescor": "node scripts/check-frescor.mjs",
+    "visual-check": "node scripts/visual-check.mjs",
+    "axe-check": "node scripts/visual-check.mjs --so-axe",
+    "teclado-check": "node scripts/teclado-check.mjs",
+    "format-check": "node scripts/format-check.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/archivo": "^5.3.1",
+    "@fontsource-variable/caveat": "^5.3.1",
+    "react": "19.2.1",
+    "react-dom": "19.2.1"
+  },
+  "devDependencies": {
+    "@eslint/js": "9.39.2",
+    "@testing-library/jest-dom": "^8.0.0",
+    "@testing-library/react": "16.3.0",
+    "@testing-library/user-event": "14.6.1",
+    "@types/pngjs": "^6.0.5",
+    "@types/react": "19.2.7",
+    "@types/react-dom": "19.2.3",
+    "@vitejs/plugin-react": "5.1.2",
+    "@vitest/coverage-v8": "^5.1.2",
+    "axe-core": "^4.14.1",
+    "eslint": "9.39.1",
+    "eslint-plugin-react-hooks": "7.0.1",
+    "globals": "16.5.0",
+    "jsdom": "27.4.0",
+    "pixelmatch": "^8.0.0",
+    "playwright-core": "^1.65.2",
+    "pngjs": "^7.0.0",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.48.1",
+    "vite": "^6.4.4",
+    "vitest": "^5.1.2"
+  },
+  "overrides": {
+    "glob": "^14.0.6",
+    "minimatch": "^11.0.8",
+    "tinypool": "2.2.0"
+  }
+}

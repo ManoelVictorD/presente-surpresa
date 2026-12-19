@@ -1,0 +1,14 @@
+{
+ "itens": [
+  {
+   "nome": "alertas do golpe do presente surpresa (dezembro de 2026)",
+   "atualizado_em": "2026-12-19",
+   "validadeDias": 180,
+   "fonte": "alertas públicos de dezembro de 2026 sobre o golpe do presente surpresa",
+   "contemEm": {
+    "arquivo": "src/lib/engine.ts",
+    "trecho": "dezembro de 2026"
+   }
+  }
+ ]
+}

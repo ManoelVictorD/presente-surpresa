@@ -1,0 +1,11 @@
+# Changelog
+
+## 1.0.0 (19/12/2026)
+
+- Nascimento do Presente Surpresa: jogo de caixa de mensagens contra o
+  golpe do presente surpresa que pede o código de 6 dígitos.
+- 12 conversas simuladas, 7 sinais, 3 níveis, placar, revisão final,
+  treino para a família e acesso por teclado.
+- Piso completo de nascimento: testes, cobertura com threshold, mutação,
+  axe, regressão visual em 3 viewports, console silencioso, performance
+  com orçamento, frescor de fonte e workflows de segurança.
