@@ -1,5 +1,7 @@
 # Presente Surpresa: treine não passar o código de 6 dígitos
 
+![Tela inicial em desktop, baseline visual versionada](tests/visual/baselines/desktop-1440x900.png)
+
 Jogo de caixa de mensagens em linguagem simples contra o golpe do presente
 surpresa: um número desconhecido (ou com foto de alguém conhecido) anuncia um
 presente, cria pressa ou segredo e pede o código de 6 dígitos que chegou por
