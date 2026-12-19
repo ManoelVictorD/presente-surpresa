@@ -118,8 +118,24 @@ try {
       return problemas;
     });
     if (colisoes.length) { console.error(`FALHOU ${vp.nome}: colisão no cartão de nível: ${colisoes.join(' | ')}`); falhas++; }
-    // Estado jogando também entra no gate (conversa dentro do aparelho).
+    // Estado carregando (skeleton + spinner, A95/F75) entra no gate:
+    // visível logo após escolher o nível, com aria-busy, sem overflow,
+    // e some quando a conversa chega (sem layout shift: geometria fixa).
     await page.getByRole('button', { name: /Nível 1/ }).click();
+    const skeleton = page.locator('.carregando[aria-busy="true"] .skeleton-opcao');
+    if ((await skeleton.count()) !== 3) {
+      console.error(`FALHOU ${vp.nome}: estado carregando/skeleton ausente ao abrir a conversa`);
+      falhas++;
+    }
+    const overflowCarregando = await page.evaluate(
+      () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    );
+    if (overflowCarregando > 0) {
+      console.error(`FALHOU ${vp.nome}: overflow horizontal de ${overflowCarregando}px no estado carregando`);
+      falhas++;
+    }
+    // Estado jogando também entra no gate (conversa dentro do aparelho).
+    await page.waitForSelector('.opcao', { timeout: 10000 });
     await page.waitForTimeout(400);
 
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);

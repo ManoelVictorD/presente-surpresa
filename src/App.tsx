@@ -15,7 +15,44 @@ import {
 import { carregarRecordes, limparRecordes, salvarRecorde, type Recorde } from './lib/storage';
 
 type Aba = 'jogar' | 'sinais' | 'recordes' | 'regras';
-type Fase = 'inicio' | 'jogando' | 'retorno' | 'pausa' | 'fim';
+type Fase = 'inicio' | 'carregando' | 'jogando' | 'retorno' | 'pausa' | 'fim';
+
+// Estado carregando (A95/F75): skeleton da conversa chegando, com a
+// mesma geometria do aparelho e das opções para não deslocar o layout.
+export const TEMPO_CARREGANDO_MS = 450;
+
+function movimentoReduzido(): boolean {
+  return (
+    typeof window !== 'undefined' &&
+    typeof window.matchMedia === 'function' &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  );
+}
+
+function ConversaCarregando() {
+  return (
+    <div className="carregando" role="status" aria-live="polite" aria-busy="true">
+      <p className="carregando-texto">
+        <span className="spinner" aria-hidden="true" />
+        Carregando a conversa...
+      </p>
+      <div className="aparelho aparelho-skeleton" aria-hidden="true">
+        <div className="skeleton skeleton-topo" />
+        <div className="mensagens">
+          <div className="skeleton skeleton-balao" />
+          <div className="skeleton skeleton-balao curto" />
+          <div className="skeleton skeleton-balao medio" />
+        </div>
+      </div>
+      <div className="skeleton skeleton-pergunta" aria-hidden="true" />
+      <div className="opcoes" aria-hidden="true">
+        <div className="skeleton skeleton-opcao" />
+        <div className="skeleton skeleton-opcao" />
+        <div className="skeleton skeleton-opcao" />
+      </div>
+    </div>
+  );
+}
 
 const ABAS: { id: Aba; rotulo: string }[] = [
   { id: 'jogar', rotulo: 'Jogar' },
@@ -50,6 +87,27 @@ export default function App() {
   const [dicaAberta, setDicaAberta] = useState(false);
   const [recordes, setRecordes] = useState<Recorde[]>(() => carregarRecordes());
   const partidasRef = useRef(0);
+  const carregandoRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  // Quem prefere movimento reduzido entra direto na conversa, sem
+  // espera nem animação; os demais veem o skeleton por um instante,
+  // como mensagem chegando, sem deslocar o layout.
+  const entrarNaConversa = useCallback(() => {
+    if (carregandoRef.current) clearTimeout(carregandoRef.current);
+    if (movimentoReduzido()) {
+      setFase('jogando');
+      return;
+    }
+    setFase('carregando');
+    carregandoRef.current = setTimeout(() => setFase('jogando'), TEMPO_CARREGANDO_MS);
+  }, []);
+
+  useEffect(
+    () => () => {
+      if (carregandoRef.current) clearTimeout(carregandoRef.current);
+    },
+    [],
+  );
 
   const rodada = rodadas[indice];
   const sequencia = useMemo(() => {
@@ -76,9 +134,9 @@ export default function App() {
       setRespostas([]);
       setEscolhida(null);
       setDicaAberta(false);
-      setFase('jogando');
+      entrarNaConversa();
     },
-    [],
+    [entrarNaConversa],
   );
 
   const responder = useCallback(
@@ -115,9 +173,9 @@ export default function App() {
       setFase('fim');
     } else {
       setIndice(indice + 1);
-      setFase('jogando');
+      entrarNaConversa();
     }
-  }, [indice, rodadas.length, modo, respostas, nivel]);
+  }, [indice, rodadas.length, modo, respostas, nivel, entrarNaConversa]);
 
   useEffect(() => {
     function aoTeclar(evento: KeyboardEvent) {
@@ -209,13 +267,13 @@ export default function App() {
               </div>
             )}
 
-            {(fase === 'jogando' || fase === 'retorno' || fase === 'pausa') && rodada && (
+            {(fase === 'carregando' || fase === 'jogando' || fase === 'retorno' || fase === 'pausa') && rodada && (
               <div className="cartao">
                 <div className="placar" aria-label="Placar">
                   <span>Conversa {indice + 1} de {rodadas.length}</span>
                   <span>{modo === 'treino' ? 'Treino para a família' : `${pontos} pontos`}</span>
                   <span>Sequência: {sequencia}</span>
-                  <button type="button" className="botao-claro" onClick={() => setFase(fase === 'pausa' ? 'jogando' : 'pausa')}>
+                  <button type="button" className="botao-claro" disabled={fase === 'carregando'} onClick={() => setFase(fase === 'pausa' ? 'jogando' : 'pausa')}>
                     {fase === 'pausa' ? 'Continuar' : 'Pausar'}
                   </button>
                 </div>
@@ -223,7 +281,9 @@ export default function App() {
                   <span style={{ width: `${(indice / rodadas.length) * 100}%` }} />
                 </div>
 
-                {fase === 'pausa' ? (
+                {fase === 'carregando' ? (
+                  <ConversaCarregando />
+                ) : fase === 'pausa' ? (
                   <div className="pausa">
                     <h2>Pausado</h2>
                     <p>Respire. Golpista adora pressa; aqui quem manda no tempo é você.</p>

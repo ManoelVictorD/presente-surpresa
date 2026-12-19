@@ -1,5 +1,12 @@
 # Changelog
 
+## Não lançado
+
+- Estado carregando real ao abrir cada conversa: skeleton com a
+  geometria do aparelho e das opções (sem layout shift), spinner,
+  `aria-busy` e respeito a `prefers-reduced-motion` (entrada direta,
+  sem espera). Coberto por testes e pelo gate visual nos 3 viewports.
+
 ## 1.0.0 (19/12/2026)
 
 - Nascimento do Presente Surpresa: jogo de caixa de mensagens contra o

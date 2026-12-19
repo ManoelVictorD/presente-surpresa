@@ -320,6 +320,49 @@ h1 {
 
 .rodape { text-align: center; color: var(--tinta-suave); margin-top: 24px; font-weight: 600; }
 
+
+/* Estado carregando (A95/F75): skeleton com a geometria do aparelho,
+   dos balões e das opções, alturas fixas para zero layout shift.
+   Animação desligada em prefers-reduced-motion (regra global abaixo)
+   e a espera nem acontece para quem prefere movimento reduzido. */
+.carregando { min-height: 640px; }
+.carregando-texto {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 0 0 18px;
+  font-weight: 800;
+  color: var(--roxo-escuro);
+}
+.spinner {
+  width: 22px;
+  height: 22px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  border: 3px solid var(--linha);
+  border-top-color: var(--rosa);
+  animation: girar 0.8s linear infinite;
+}
+@keyframes girar { to { transform: rotate(360deg); } }
+.skeleton {
+  border-radius: 14px;
+  background: linear-gradient(100deg, #f6dce7 40%, #fdf0f5 50%, #f6dce7 60%);
+  background-size: 200% 100%;
+  animation: brilho-skeleton 1.2s ease-in-out infinite;
+}
+@keyframes brilho-skeleton {
+  from { background-position: 120% 0; }
+  to { background-position: -80% 0; }
+}
+.aparelho-skeleton { min-height: 300px; }
+.skeleton-topo { height: 72px; border-radius: 0; }
+.skeleton-balao { height: 52px; width: 82%; border-radius: 16px 16px 16px 4px; }
+.skeleton-balao.curto { width: 58%; }
+.skeleton-balao.medio { width: 70%; }
+.skeleton-pergunta { height: 34px; width: min(320px, 80%); margin: 24px auto 14px; }
+.skeleton-opcao { height: 62px; border: 2px solid var(--linha); }
+
 @media (max-width: 760px) {
   .pagina { padding: 16px 12px 36px; }
   .topo { flex-direction: column; text-align: center; padding: 22px 18px 22px 30px; }
