@@ -25,6 +25,12 @@ circularam em **dezembro de 2026**.
   dica em cada conversa.
 - Acessível por teclado: 1, 2 e 3 escolhem a ação, P pausa e continua.
 
+## Como usar
+
+Jogue direto no navegador, sem instalar nada: https://manoelvictord.github.io/presente-surpresa/
+
+Em cada conversa simulada, escolha uma de três ações (no teclado, as teclas 1, 2 e 3 escolhem a ação e a tecla P pausa e continua). Leia o retorno em linguagem simples antes da próxima conversa e, no fim, revise os sinais na revisão final. Para rodar o projeto localmente, use os comandos da seção "Rodar localmente" abaixo (`npm run dev` para desenvolvimento e `npm test` para a suíte).
+
 ## Simulação declarada
 
 Não é nenhum aplicativo de mensagens e não usa marca de mensageiro como se
