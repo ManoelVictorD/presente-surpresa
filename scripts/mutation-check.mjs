@@ -20,7 +20,7 @@ const CONFIG = {
     ["src/lib/engine.ts", "const totalVerdadeiras = Math.min(verdadeiras.length, Math.floor(nivel.conversas / 3));", "const totalVerdadeiras = 0;", "partida sem conversa verdadeira"],
     ["src/lib/engine.ts", "if (!r.acertou) falhados.add(r.sinal);", "if (r.acertou) falhados.add(r.sinal);", "revisão final lista sinal errado"],
     ["src/lib/storage.ts", ".slice(0, MAXIMO);", ".slice(0, MAXIMO + 5);", "recordes sem limite"],
-    ["src/App.tsx", "pontos: resumo.pontos,", "pontos: resumo.pontos + 1,", "recorde gravado com ponto a mais"],
+    ["src/App.tsx", "pontos: final.pontos,", "pontos: final.pontos + 1,", "recorde gravado com ponto a mais"],
     ["src/lib/engine.ts", "conversas: 6,", "conversas: 5,", "nível 1 com conversa a menos"]
   ]
 };

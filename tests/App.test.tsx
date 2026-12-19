@@ -163,6 +163,10 @@ describe('partidas determinísticas', () => {
     await jogarComSeed(user, true);
     expect(screen.getByText(/Você acertou 6 de 6 conversas/)).toBeInTheDocument();
     expect(screen.getByText(/Ensine alguém da família/)).toBeInTheDocument();
+    expect(screen.getByText(/fez 750 pontos/)).toBeInTheDocument();
+    await user.click(screen.getByRole('tab', { name: 'Recordes' }));
+    expect(screen.getByText('750')).toBeInTheDocument();
+    await user.click(screen.getByRole('tab', { name: 'Jogar' }));
     await user.click(screen.getByRole('button', { name: 'Revisar todos os sinais' }));
     expect(screen.getByText('Os 7 sinais do presente falso')).toBeInTheDocument();
   });
