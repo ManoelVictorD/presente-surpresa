@@ -54,3 +54,37 @@ preservada como histórico rotulado, sem valor de veredito vigente.
 | AUD-07 full-stack integração/contratos | PASSA | Sem integração front-back: superfície inexistente, pois não há servidor nem API; contrato interno motor, UI e storage exercido de ponta a ponta nos testes de componente (partida completa, recorde gravado e apagado, treino sem recorde) e no roteiro E2E do scripts/console-check.mjs (nível 1 inteiro, revisão final e 4 abas), com caminho de erro de storage que lança coberto em teste |
 | AUD-08 arsenal/referências aplicadas | PASSA | Referência, decisão e evidência registrados em docs/ARSENAL-2026-12-19.md e aplicados no código: gate visual com baselines versionadas e axe nos 3 viewports (scripts/visual-check.mjs), mutação dirigida com break de 100% (scripts/mutation-check.mjs), seed determinística na primeira partida, fontes auto-hospedadas só latinas, nome acessível igual ao texto visível nas opções, frescor com workflow semanal e budget com ratchet; catálogo aplicado, não só colecionado |
 | AUD-09 cético independente | PASSA | Refutação tentada na verificação cética de 20/12/2026: a numeração divergente da tabela de nascimento foi encontrada e corrigida nesta passada com remapeamento para a baseline; riscos refutados e mitigados com evidência: simulação confundida com aplicativo real (selo de simulação e nenhum campo de código, testado), bloquear demais (conversas verdadeiras em toda partida), dica do treino entregar a resposta (modo sem placar, por desenho), baseline visual mascarar quebra (tolerância de 1% justificada e baselines olhadas) e fonte do alerta envelhecer (frescor de 180 dias com workflow semanal); segunda verificação das baselines e dos arquivos citados nesta tabela |
+
+## Correção AUD-01 de 20/12/2026: composição refeita (balcão de retirada)
+
+Antes (NÃO PASSA, bloqueante): a folha de contato comparativa da
+auditoria especializada de 20/12/2026 mediu semelhança de assinatura
+1,000 entre presente-surpresa e comprovante-falso, com o mesmo
+esqueleto lado a lado (card hero central, pills, 2 cards de modo,
+3 cards de nível) e diferença só de paleta, título e fonte. A linha
+AUD-01 da tabela vigente acima, escrita antes dessa medição
+comparativa, não se sustentava contra a folha de contato.
+
+Correção executada na mesma passada, só neste repo, mantendo produto,
+regras do jogo, textos de conteúdo, acessibilidade e testes: a
+composição foi redesenhada a partir da metáfora do domínio (presente,
+caixa e retirada). Trilho lateral de fita com a etiqueta pendurada e
+seções como etiquetas de retirada verticais; balcão aberto à direita
+sem card central; modos em faixas empilhadas com picote; níveis em
+prateleira escalonada de linhas numeradas à mão; aparelho e opções
+alinhados ao balcão. Detalhe em docs/DESIGN.md.
+
+Depois (verificação desta passada): screenshots desktop 1440x900,
+tablet 768x1024 e celular 390x844 olhados no início e na conversa,
+sem sobreposição, corte ou overflow horizontal; baselines
+tests/visual/baselines/ atualizadas após a leitura visual e gate
+scripts/visual-check.mjs verde com diff 0,000% nos 3 tamanhos, axe
+zero violações de qualquer impacto nos 3 tamanhos e console zero;
+suíte local completa verde, incluindo a regressão nomeada pelo erro
+em tests/composicao-aud01.test.tsx, que reprova a volta do esqueleto
+antigo mesmo com paleta ou fonte diferentes. As demais disciplinas
+(AUD-02 layout, AUD-03 UX, AUD-04 acessibilidade/performance, AUD-05
+front/console, AUD-06 back/segurança, AUD-07 full-stack, AUD-08
+arsenal e AUD-09 cético) seguem com as evidências da tabela vigente,
+reconfirmadas pelos gates desta passada; AUD-01 design/personalidade
+passa a PASSA pela composição nova, não pela paleta.

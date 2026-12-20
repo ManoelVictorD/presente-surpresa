@@ -196,9 +196,13 @@ export default function App() {
 
   return (
     <div className="pagina">
-      <header className="topo">
-        <CaixaPresente />
-        <div>
+      {/* Composição de balcão de retirada (AUD-01, 20/12/2026): o
+          trilho lateral é a fita da caixa, com a etiqueta do presente
+          pendurada (título e aviso) e as seções como etiquetas de
+          retirada empilhadas. Nada de card hero central com pills. */}
+      <aside className="trilho" aria-label="Etiqueta do presente e seções do jogo">
+        <header className="topo">
+          <CaixaPresente />
           <p className="selo">Jogo de treino em linguagem simples</p>
           <h1>Presente Surpresa</h1>
           <p className="subtitulo">
@@ -209,29 +213,35 @@ export default function App() {
             Simulação para treino: não é nenhum aplicativo de mensagens, não pede código real e
             não coleta dado nenhum. Tudo fica no seu aparelho.
           </p>
-        </div>
-      </header>
+          <p className="codigo-retirada" aria-hidden="true">
+            <span>retira</span>
+            <span>confere</span>
+            <span>não passa código</span>
+          </p>
+        </header>
 
-      <nav className="abas" role="tablist" aria-label="Seções do jogo">
-        {ABAS.map((item) => (
-          <button
-            key={item.id}
-            type="button"
-            role="tab"
-            aria-selected={aba === item.id}
-            className={aba === item.id ? 'aba ativa' : 'aba'}
-            onClick={() => setAba(item.id)}
-          >
-            {item.rotulo}
-          </button>
-        ))}
-      </nav>
+        <nav className="abas" role="tablist" aria-label="Seções do jogo">
+          {ABAS.map((item) => (
+            <button
+              key={item.id}
+              type="button"
+              role="tab"
+              aria-selected={aba === item.id}
+              className={aba === item.id ? 'aba ativa' : 'aba'}
+              onClick={() => setAba(item.id)}
+            >
+              {item.rotulo}
+            </button>
+          ))}
+        </nav>
+      </aside>
 
-      <main>
+      <main className="balcao">
         {aba === 'jogar' && (
           <section aria-label="Jogo">
             {fase === 'inicio' && (
-              <div className="cartao">
+              <div className="cartao inicio">
+                <p className="etiqueta-balcao" aria-hidden="true">Balcão de retirada</p>
                 <h2>Escolha como quer treinar</h2>
                 <div className="modos" role="group" aria-label="Modo de jogo">
                   <button
@@ -485,11 +495,10 @@ export default function App() {
             </p>
           </section>
         )}
+        <footer className="rodape">
+          <p>Presente Surpresa · jogo de treino gratuito e local · {FONTE.regra}</p>
+        </footer>
       </main>
-
-      <footer className="rodape">
-        <p>Presente Surpresa · jogo de treino gratuito e local · {FONTE.regra}</p>
-      </footer>
     </div>
   );
 }

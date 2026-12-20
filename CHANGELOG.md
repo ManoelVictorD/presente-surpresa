@@ -2,6 +2,12 @@
 
 ## Não lançado
 
+- Composição refeita como balcão de retirada (AUD-01, 20/12/2026):
+  trilho lateral de fita com etiqueta pendurada e seções em etiquetas
+  verticais, modos em faixas empilhadas e níveis em prateleira
+  escalonada. Sai o esqueleto de card hero central com pills e grade
+  de cartões, idêntico ao de outro projeto do programa.
+
 - Estado carregando real ao abrir cada conversa: skeleton com a
   geometria do aparelho e das opções (sem layout shift), spinner,
   `aria-busy` e respeito a `prefers-reduced-motion` (entrada direta,
