@@ -61,6 +61,13 @@ const ABAS: { id: Aba; rotulo: string }[] = [
   { id: 'regras', rotulo: 'Regras e fontes' },
 ];
 
+// Deep link por hash (ESP-07/A125): o atalho do app instalado abre
+// direto na aba certa; hash desconhecido cai em Jogar.
+function abaDoHash(): Aba {
+  const id = window.location.hash.replace('#', '');
+  return ABAS.some((item) => item.id === id) ? (id as Aba) : 'jogar';
+}
+
 function CaixaPresente() {
   return (
     <svg className="caixa" viewBox="0 0 120 104" role="img" aria-label="Caixa de presente com fita amarela">
@@ -76,7 +83,12 @@ function CaixaPresente() {
 }
 
 export default function App() {
-  const [aba, setAba] = useState<Aba>('jogar');
+  const [aba, setAba] = useState<Aba>(() => abaDoHash());
+  useEffect(() => {
+    const aoMudarHash = () => setAba(abaDoHash());
+    window.addEventListener('hashchange', aoMudarHash);
+    return () => window.removeEventListener('hashchange', aoMudarHash);
+  }, []);
   const [fase, setFase] = useState<Fase>('inicio');
   const [modo, setModo] = useState<Modo>('partida');
   const [nivel, setNivel] = useState<Nivel>(NIVEIS[0]);
