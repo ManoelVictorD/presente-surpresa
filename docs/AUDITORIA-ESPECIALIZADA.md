@@ -1,7 +1,19 @@
 # Auditoria especializada: Presente Surpresa (nascimento, 19/12/2026)
 
-Nove auditores dedicados (AUD-01 a AUD-09). PASSA significa verificado com
-evidência executável; N/A só por superfície inexistente, com motivo.
+Nove auditores dedicados nas disciplinas da baseline A98 a A106. PASSA
+significa verificado com evidência executável; N/A só por superfície
+inexistente, com motivo.
+
+Correção de 20/12/2026 (auditoria recorrente, verificação cética): a
+tabela de nascimento usava numeração divergente da baseline (segurança,
+supply chain, privacidade e performance ocupavam números de outras
+disciplinas), então o veredito não correspondia à disciplina nomeada.
+A tabela vigente abaixo remapeia as evidências já registradas para a
+disciplina certa da baseline, cada afirmação conferida em arquivo,
+teste, script ou CI do repo no HEAD b900d27. A tabela antiga fica
+preservada como histórico rotulado, sem valor de veredito vigente.
+
+## Histórico: tabela de nascimento com numeração divergente (superada em 20/12/2026)
 
 | Auditor | Escopo | Veredito | Evidência |
 | --- | --- | --- | --- |
@@ -15,7 +27,7 @@ evidência executável; N/A só por superfície inexistente, com motivo.
 | AUD-08 Performance e operação | Orçamento, console, uptime, frescor | PASSA | Budget medido + 15%; console silencioso; uptime e ZAP agendados |
 | AUD-09 Cético | O que pode estar errado e ninguém viu | PASSA com observações | Ver abaixo |
 
-## AUD-09: olhar cético
+## Olhar cético registrado no nascimento
 
 - A conversa pode ser confundida com aplicativo real? Mitigado por selo de
   simulação no topo e dentro do aparelho, sem marca de mensageiro e sem
@@ -28,3 +40,17 @@ evidência executável; N/A só por superfície inexistente, com motivo.
   antialiasing entre navegadores; baselines olhadas no nascimento e diff
   local de 0,000%.
 - A fonte do alerta envelhece? Frescor de 180 dias com workflow semanal.
+
+## Tabela vigente: disciplinas da baseline A98 a A106 (20/12/2026)
+
+| Auditor | Veredito | Evidência conferida no repo |
+| --- | --- | --- |
+| AUD-01 design/personalidade anti-padrão IA | PASSA | Folha de contato das baselines dos 3 viewports olhada em 20/12/2026: identidade própria de caixa de presente de papelaria (papel rosa claro, fita amarela, laço roxo, tokens próprios em docs/DESIGN.md e src/index.css, Caveat nos títulos e Archivo no texto, fontes auto-hospedadas), assinatura de layout do aparelho de conversa com selo de simulação e 3 opções numeradas; diferenciação conferida contra arquétipo genérico e diferença só de paleta, sem paleta de outro projeto |
+| AUD-02 layout visual | PASSA | Screenshot dos 3 viewports (tests/visual/baselines/desktop-1440x900.png, tablet-768x1024.png e celular-390x844.png) olhados em 20/12/2026 com rubrica de sobreposição, corte e overflow: nenhum defeito; gate executável scripts/visual-check.mjs reprova overflow horizontal, colisão geométrica nos cartões de nível e regressão visual acima de 1%, incluindo estado carregando com skeleton |
+| AUD-03 UX/navegação/imersão/responsivo | PASSA | Percurso de usuário exercido nos testes de componente (tests/App.test.tsx): partida completa de 6 conversas até a revisão final, treino para a família com dica, pausa e retomada, 4 abas de apoio (Jogar, Sinais para revisar, Recordes, Regras e fontes), teclado 1, 2, 3 e P; responsivo conferido nos 3 viewports com manifest e service worker versionado (docs/MOBILE.md), navegação própria do jogo e não só rolagem |
+| AUD-04 acessibilidade/performance | PASSA | axe zero critical/serious nos 3 viewports no gate scripts/visual-check.mjs, foco visível com outline de 3px, prefers-reduced-motion respeitado, contraste conferido no gate axe e linguagem simples; budget de performance medido de 350913 bytes com teto ratchet de 403549 bytes (scripts/perf-budget.json, medido mais 15%), CLS com erro acima de 0.1 no lighthouserc.json e fontes só com subconjunto latino |
+| AUD-05 front-end código/estado/console | PASSA | React 19 e TypeScript estrito com motor puro sem DOM (src/lib/engine.ts), storage isolado (src/lib/storage.ts) e máquina de fases na UI; innerHTML proibido por lint (eslint.config.js), console silencioso verificado por scripts/console-check.mjs jogando o nível 1 inteiro e as 4 abas, estados início, carregando, jogando, retorno, pausa, fim e vazio testados, dados extremos em tests/fuzz.test.ts, cobertura com thresholds 98 linhas, 96 funções, 94 branches e 97 statements, mutação dirigida com 7 mutantes e break de 100% |
+| AUD-06 back-end/API/dados/segurança | PASSA | Sem servidor, API ou banco: superfície de back-end inexistente, registrada como tal; dados locais de recordes com sanitização defensiva e testes adversários de dado corrompido, gigante e storage que lança (tests/storage.test.ts e tests/fuzz.test.ts), CSP com connect-src 'none' em index.html, zero coleta e zero transmissão, CodeQL, Semgrep, gitleaks e TruffleHog no CI, frescor da fonte do alerta com validade executável (scripts/check-frescor.mjs) |
+| AUD-07 full-stack integração/contratos | PASSA | Sem integração front-back: superfície inexistente, pois não há servidor nem API; contrato interno motor, UI e storage exercido de ponta a ponta nos testes de componente (partida completa, recorde gravado e apagado, treino sem recorde) e no roteiro E2E do scripts/console-check.mjs (nível 1 inteiro, revisão final e 4 abas), com caminho de erro de storage que lança coberto em teste |
+| AUD-08 arsenal/referências aplicadas | PASSA | Referência, decisão e evidência registrados em docs/ARSENAL-2026-12-19.md e aplicados no código: gate visual com baselines versionadas e axe nos 3 viewports (scripts/visual-check.mjs), mutação dirigida com break de 100% (scripts/mutation-check.mjs), seed determinística na primeira partida, fontes auto-hospedadas só latinas, nome acessível igual ao texto visível nas opções, frescor com workflow semanal e budget com ratchet; catálogo aplicado, não só colecionado |
+| AUD-09 cético independente | PASSA | Refutação tentada na verificação cética de 20/12/2026: a numeração divergente da tabela de nascimento foi encontrada e corrigida nesta passada com remapeamento para a baseline; riscos refutados e mitigados com evidência: simulação confundida com aplicativo real (selo de simulação e nenhum campo de código, testado), bloquear demais (conversas verdadeiras em toda partida), dica do treino entregar a resposta (modo sem placar, por desenho), baseline visual mascarar quebra (tolerância de 1% justificada e baselines olhadas) e fonte do alerta envelhecer (frescor de 180 dias com workflow semanal); segunda verificação das baselines e dos arquivos citados nesta tabela |
