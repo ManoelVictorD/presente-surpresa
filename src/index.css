@@ -196,7 +196,7 @@ h1 {
   display: flex;
   flex-direction: column;
   gap: 5px;
-  width: min(640px, 100%);
+  width: min(640px, calc(100% - var(--deslocamento-nivel, 0px)));
 }
 .nivel::before {
   content: counter(prateleira);
@@ -209,8 +209,8 @@ h1 {
   line-height: 1;
   color: var(--rosa);
 }
-.nivel:nth-child(2) { margin-left: 64px; }
-.nivel:nth-child(3) { margin-left: 128px; }
+.nivel:nth-child(2) { margin-left: 64px; --deslocamento-nivel: 64px; }
+.nivel:nth-child(3) { margin-left: 128px; --deslocamento-nivel: 128px; }
 .nivel:hover { background: #fdeef4; }
 .nivel-meta { font-size: 0.8rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--roxo); }
 .nivel-nome { font-weight: 800; font-size: 1.3rem; color: var(--rosa-escuro); }
@@ -433,18 +433,23 @@ h1 {
   .abas { flex-direction: row; flex-wrap: wrap; margin-top: 22px; }
   .aba { flex: 1 1 auto; text-align: center; }
   .balcao { padding: 30px 20px 36px 34px; }
-  .nivel:nth-child(2) { margin-left: 18px; }
-  .nivel:nth-child(3) { margin-left: 36px; }
-  .nivel { width: auto; }
+  .nivel:nth-child(2) { margin-left: 18px; --deslocamento-nivel: 18px; }
+  .nivel:nth-child(3) { margin-left: 36px; --deslocamento-nivel: 36px; }
+  .nivel { width: calc(100% - var(--deslocamento-nivel, 0px)); }
   .placar .botao-claro { margin-left: 0; }
 }
 @media (max-width: 480px) {
   .nivel { padding-left: 68px; }
   .nivel::before { left: 16px; font-size: 2.6rem; }
-  .nivel:nth-child(2) { margin-left: 8px; }
-  .nivel:nth-child(3) { margin-left: 16px; }
+  .nivel:nth-child(2) { margin-left: 8px; --deslocamento-nivel: 8px; }
+  .nivel:nth-child(3) { margin-left: 16px; --deslocamento-nivel: 16px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
+
+/* AUD-02 21/12/2026: em 1024px (e tablet paisagem) os botões .nivel
+   escalonados somavam largura de 640px mais a margem do escalonamento
+   (até 1104px) e estouravam a página em 80px. A largura agora desconta
+   o próprio deslocamento, preservando a prateleira escalonada. */
