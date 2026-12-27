@@ -26,3 +26,7 @@ Departamento sem superfície é N/A justificado, nunca pulado.
 | ESP-19 | Release e supply chain | PASSA | Lockfile, cooldown, dependency review, Socket, Scorecard, SHA + actions.lock |
 | ESP-20 | Observabilidade e incidente | PASSA | Uptime, ZAP, frescor e mutação agendados; plano de incidente em docs |
 | ESP-21 | Dados, ML e IA | N/A | Sem modelo, ML ou IA própria: superfície inexistente |
+
+## ESP-01 Produto: passada de 27/12/2026
+
+Veredito ESP-01: PASSA nesta passada, amarrado ao HEAD base `ae250eef4a24` relido no remoto antes da edição e ao commit filho direto desta passada, que contém este registro; o HEAD final publicado e o CI são conferidos no relatório do grupo H da passada de 27/12/2026 às 06:15. Aplicado em `docs/PRODUTO.md`, preservando tudo o que existia, as oito práticas: feature toggles com ciclo de vida, árvore de oportunidade e solução com North Star sem telemetria afirmada, Kano com 10 itens, 2 por classe nas classes obrigatória, desempenho, atrativa, indiferente e reversa, CD3 com 5 candidatos ordenados pela razão com valores estimados próprios do repo, pré-mortem com 5 causas com mitigação e dono, mapeamento de suposições em desejabilidade, viabilidade e factibilidade com teste mais barato, mapa de impacto de Gojko Adzic com ator, impacto, entregável e suposição, e teste de porta falsa com hipótese, limiar prévio, registro do resultado e retirada do artefato. Nenhum número, usuário, métrica ou amostra inventado; hipótese registrada como hipótese. Vereditos existentes das demais disciplinas preservados sem alteração.
