@@ -30,3 +30,29 @@ Departamento sem superfície é N/A justificado, nunca pulado.
 ## ESP-01 Produto: passada de 27/12/2026
 
 Veredito ESP-01: PASSA nesta passada, amarrado ao HEAD base `ae250eef4a24` relido no remoto antes da edição e ao commit filho direto desta passada, que contém este registro; o HEAD final publicado e o CI são conferidos no relatório do grupo H da passada de 27/12/2026 às 06:15. Aplicado em `docs/PRODUTO.md`, preservando tudo o que existia, as oito práticas: feature toggles com ciclo de vida, árvore de oportunidade e solução com North Star sem telemetria afirmada, Kano com 10 itens, 2 por classe nas classes obrigatória, desempenho, atrativa, indiferente e reversa, CD3 com 5 candidatos ordenados pela razão com valores estimados próprios do repo, pré-mortem com 5 causas com mitigação e dono, mapeamento de suposições em desejabilidade, viabilidade e factibilidade com teste mais barato, mapa de impacto de Gojko Adzic com ator, impacto, entregável e suposição, e teste de porta falsa com hipótese, limiar prévio, registro do resultado e retirada do artefato. Nenhum número, usuário, métrica ou amostra inventado; hipótese registrada como hipótese. Vereditos existentes das demais disciplinas preservados sem alteração.
+
+## Passada de 2026-12-30, práticas novas ESP-08 a ESP-14 (A196)
+
+Base relida no remoto antes da edição: `8d9fd19fd5de11ea6136888ab7dec6c9dedbd671`. Produto em questão:
+jogo de caixa de mensagens contra o golpe do presente surpresa e do código de 6 dígitos. Vereditos desta passada, só destas sete práticas:
+
+| Prática | Veredito |
+| --- | --- |
+| ESP-08 | N/A |
+| ESP-09 | N/A |
+| ESP-10 | N/A |
+| ESP-11 | N/A |
+| ESP-12 | PASSA |
+| ESP-13 | PASSA |
+| ESP-14 | PASSA |
+
+O treino contra o golpe do código de 6 dígitos tem nível, semente e sequência de acertos interagindo na pontuação, e o modelo de pares cruza os três níveis, sementes distintas e padrão de acerto: o oráculo exige partida com o tamanho do nível, conversa sem repetição dentro da partida, pontos só para acerto com bônus de sequência limitado e resumo coerente com as respostas. Par inviável declarado: nível fora dos três existentes não entra, porque o jogo não oferece esse estado para quem joga. Não há aplicativo desktop para macOS, dispositivo associado, rota web servida ou processo residente: é página estática jogada no navegador, então hardened runtime, suporte de dispositivo, adulteração de método e alerta de queima são N/A nomeados, com a decisão de queima registrada no SLO ao lado do orçamento de performance que já existia. O dado pessoal é pequeno e local, progresso e recorde no navegador, e mesmo assim o sigilo após apagar ou trocar de aparelho ficou operacional no PRIVACY.md, porque recorde de treino também conta história de quem jogou.
+
+A análise de causa raiz ficou operacional no SECURITY.md, com registro
+semeado pela correção confirmada de 2026-12-25 e processo de padrão,
+busca de semelhante da mesma classe e atualização do processo. O teste
+novo desta passada roda na suíte do repositório e mede a cobertura de
+pares em vez de apenas afirmar que ela existe. Fonte das práticas:
+baseline A196, com Apple Developer Documentation, NCSC, Google SRE
+Workbook capítulo 5, OWASP WSTG-CONF-06, NIST SP 800-218 prática RV.3,
+LGPD artigo 47 e NIST SP 800-142.
