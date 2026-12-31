@@ -89,6 +89,12 @@ export default function App() {
     window.addEventListener('hashchange', aoMudarHash);
     return () => window.removeEventListener('hashchange', aoMudarHash);
   }, []);
+  // ESP-16 (WCAG 2.4.2): titulo proprio por aba, sem placar nem recorde
+  // de ninguem na aba do navegador.
+  useEffect(() => {
+    const rotulo = ABAS.find((item) => item.id === aba)?.rotulo ?? 'Presente Surpresa';
+    document.title = `${rotulo} | Presente Surpresa`;
+  }, [aba]);
   const [fase, setFase] = useState<Fase>('inicio');
   const [modo, setModo] = useState<Modo>('partida');
   const [nivel, setNivel] = useState<Nivel>(NIVEIS[0]);

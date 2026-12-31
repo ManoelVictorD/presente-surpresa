@@ -56,3 +56,23 @@ pares em vez de apenas afirmar que ela existe. Fonte das práticas:
 baseline A196, com Apple Developer Documentation, NCSC, Google SRE
 Workbook capítulo 5, OWASP WSTG-CONF-06, NIST SP 800-218 prática RV.3,
 LGPD artigo 47 e NIST SP 800-142.
+
+## ESP-15 a ESP-21 (2026-12-31)
+
+Este jogo treina a pessoa a não passar o código de seis dígitos. Se a
+aba do navegador misturar jogar com recordes, ou uma falha sumir sem
+explicação, o treino perde a clareza justamente para quem mais precisa
+dela. As sete práticas foram relidas hoje com esse público em vista.
+
+| Prática | Veredito | Evidência ou superfície buscada |
+|---|---|---|
+| ESP-15 | N/A | A caixa de presente é SVG desenhado na página; raster só em ícone, captura de vitrine e baseline visual, em `index.html`, `src/` e `public/` |
+| ESP-16 | PASSA | Jogar, sinais para revisar, recordes e regras e fontes põem título próprio por aba em `src/App.tsx`, sem placar de ninguém |
+| ESP-17 | PASSA | O registro do service worker em `src/main.tsx` ganhou a justificativa no lugar e o conferidor de links explica o arquivo ilegível |
+| ESP-18 | PASSA | `.env.example` novo com as variáveis de QA e carga, registrando que `BASE_URL` e `PROD` são do Vite; `.gitignore` já fechava `.env` e variantes |
+| ESP-19 | PASSA | Dependency review restrito a pull request, action por SHA e severidade alta reprovando no `ci.yml` |
+| ESP-20 | PASSA | `docs/SLO.md` chama pessoa só se a página ensinar o contrário do treino, com retirada ao alcance |
+| ESP-21 | N/A | Não há modelo: as rodadas seguem regras fixas de sinais do golpe em `src/lib/`, treino aqui é da pessoa, não de máquina |
+
+Nenhum título novo expõe recorde, e nenhum exemplo de ambiente traz
+valor que possa ser confundido com código de verdade.

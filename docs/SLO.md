@@ -14,3 +14,14 @@ acima do limiar na janela longa e na curta ao mesmo tempo, janela curta
 perto de um doze avos da longa, chamado imediato só para queima rápida
 e tarefa para queima lenta, com precisão, cobertura e tempos de
 detecção e rearme medidos.
+
+## Quando chamar uma pessoa (ESP-20, 2026-12-31)
+
+Um treino contra golpe só chama uma pessoa se a página publicada
+passar a ensinar o contrário do que promete, por exemplo uma tela
+pedindo código de verdade ou um sinal descrito como seguro sendo o do
+golpe, porque aí cada minuto no ar treina a vítima para o criminoso e
+a ação é retirar a página. Jogo que não abre num navegador antigo,
+recorde que não salvou e animação travando esperam o próximo dia útil:
+ninguém perde dinheiro por causa deles, e plantão sem dano em curso
+desgasta quem deveria atender o dano real.

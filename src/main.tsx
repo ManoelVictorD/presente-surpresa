@@ -19,6 +19,6 @@ createRoot(root).render(
 // PWA (ESP-07): SW versionado, sem telemetria; API nunca cacheada.
 if ('serviceWorker' in navigator && import.meta.env.PROD) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register(`${import.meta.env.BASE_URL}sw.js`).catch(() => {});
+    navigator.serviceWorker.register(`${import.meta.env.BASE_URL}sw.js`).catch(() => { /* ESP-17: sem service worker o treino abre pela rede do mesmo jeito; offline e bonus */ });
   });
 }
